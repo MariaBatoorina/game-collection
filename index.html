@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Memory Game</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <div id="startScreen" class="start-screen">
+      <div class="start-container">
+        <h1 class="start-title">
+          <span class="title-main">Memory</span>
+          <span class="title-sub">Game</span>
+        </h1>
+
+        <div class="difficulty-selection">
+          <h2>Choose Difficulty</h2>
+          <div class="difficulty-options">
+            <button class="difficulty-btn" data-level="easy">
+              <span class="level-name">Easy</span>
+              <span class="level-desc">4×4 • 8 cards</span>
+            </button>
+            <button class="difficulty-btn" data-level="medium">
+              <span class="level-name">Medium</span>
+              <span class="level-desc">4×4 • 12 cards</span>
+            </button>
+            <button class="difficulty-btn" data-level="hard">
+              <span class="level-name">Hard</span>
+              <span class="level-desc">4×4 • 16 cards</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="gameScreen" class="game-screen">
+      <div class="container">
+        <header>
+          <div class="header-top">
+            <div class="game-controls">
+              <select id="difficulty">
+                <option value="easy">Easy (8 cards)</option>
+                <option value="medium" selected>Medium (12 cards)</option>
+                <option value="hard">Hard (16 cards)</option>
+              </select>
+              <button id="restart">New Game</button>
+              <button id="rateGame">Rate Game ★</button>
+            </div>
+          </div>
+
+          <div class="header-main">
+            <h1 class="game-title">
+              <span class="title-main">Memory</span>
+              <span class="title-sub">Game</span>
+            </h1>
+          </div>
+        </header>
+
+        <div class="game-board" id="gameBoard">
+        </div>
+
+        
+        <div class="game-statistics-section">
+          <div class="section-header">
+            <h2><span class="icon">📊</span> Game Statistics</h2>
+            <div class="stats-tabs">
+              <button class="stat-tab active" data-tab="current">
+                Current Game
+              </button>
+              <button class="stat-tab" data-tab="overall">Overall</button>
+              <button class="stat-tab" data-tab="records">Records</button>
+            </div>
+          </div>
+
+          <div id="currentStats" class="stats-tab-content active">
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-icon">🔄</div>
+                <div id="movesStat" class="stat-value">0</div>
+                <div class="stat-label">Moves</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon">⏱️</div>
+                <div id="timeStat" class="stat-value">0s</div>
+                <div class="stat-label">Time</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div id="scoreStat" class="stat-value">0</div>
+                <div class="stat-label">Score</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div id="pairsStat" class="stat-value">0/6</div>
+                <div class="stat-label">Pairs Found</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="overallStats" class="stats-tab-content">
+            <div class="overall-grid">
+              <div class="overall-stat">
+                <div class="overall-value" id="totalGames">0</div>
+                <div class="overall-label">Games Played</div>
+              </div>
+              <div class="overall-stat">
+                <div class="overall-value" id="totalWins">0</div>
+                <div class="overall-label">Games Won</div>
+              </div>
+              <div class="overall-stat">
+                <div class="overall-value" id="totalTime">0s</div>
+                <div class="overall-label">Total Time</div>
+              </div>
+              <div class="overall-stat">
+                <div class="overall-value" id="totalMoves">0</div>
+                <div class="overall-label">Total Moves</div>
+              </div>
+            </div>
+            <div class="difficulty-breakdown">
+              <h4>By Difficulty</h4>
+              <div class="breakdown-grid">
+                <div class="breakdown-item">
+                  <span class="diff-label easy">Easy</span>
+                  <span class="diff-value" id="easyGames">0</span>
+                </div>
+                <div class="breakdown-item">
+                  <span class="diff-label medium">Medium</span>
+                  <span class="diff-value" id="mediumGames">0</span>
+                </div>
+                <div class="breakdown-item">
+                  <span class="diff-label hard">Hard</span>
+                  <span class="diff-value" id="hardGames">0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="recordsStats" class="stats-tab-content">
+            <div class="records-grid">
+              <div class="record-card">
+                <div class="record-header easy">
+                  <span class="record-difficulty">Easy</span>
+                  <span class="record-badge">🥇</span>
+                </div>
+                <div class="record-body">
+                  <div class="record-stat">
+                    <span class="record-label">Best Time:</span>
+                    <span id="easyBestTime" class="record-value">--</span>
+                  </div>
+                  <div class="record-stat">
+                    <span class="record-label">Best Moves:</span>
+                    <span id="easyBestMoves" class="record-value">--</span>
+                  </div>
+                </div>
+              </div>
+              <div class="record-card">
+                <div class="record-header medium">
+                  <span class="record-difficulty">Medium</span>
+                  <span class="record-badge">🥈</span>
+                </div>
+                <div class="record-body">
+                  <div class="record-stat">
+                    <span class="record-label">Best Time:</span>
+                    <span id="mediumBestTime" class="record-value">--</span>
+                  </div>
+                  <div class="record-stat">
+                    <span class="record-label">Best Moves:</span>
+                    <span id="mediumBestMoves" class="record-value">--</span>
+                  </div>
+                </div>
+              </div>
+              <div class="record-card">
+                <div class="record-header hard">
+                  <span class="record-difficulty">Hard</span>
+                  <span class="record-badge">🥉</span>
+                </div>
+                <div class="record-body">
+                  <div class="record-stat">
+                    <span class="record-label">Best Time:</span>
+                    <span id="hardBestTime" class="record-value">--</span>
+                  </div>
+                  <div class="record-stat">
+                    <span class="record-label">Best Moves:</span>
+                    <span id="hardBestMoves" class="record-value">--</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="winModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>🎉 Congratulations! 🎉</h2>
+          <span class="close">&times;</span>
+        </div>
+        <div class="modal-body">
+          <div class="trophy">🏆</div>
+          <div class="win-stats">
+            <div class="stat-item">
+              <span class="stat-label">Moves:</span>
+              <span id="winMoves" class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Time:</span>
+              <span id="winTime" class="stat-value">0s</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Rating:</span>
+              <span id="winRating" class="stat-value">0/5 ⭐</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Difficulty:</span>
+              <span id="winDifficulty" class="stat-value">Medium</span>
+            </div>
+          </div>
+          <div class="modal-buttons">
+            <button id="playAgain" class="modal-btn primary">Play Again</button>
+            <button id="mainMenu" class="modal-btn secondary">Main Menu</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
