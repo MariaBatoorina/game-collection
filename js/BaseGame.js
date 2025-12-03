@@ -2,7 +2,7 @@ import { Card } from "./Card.js";
 
 export class BaseGame {
     constructor(title) {
-        this.title = title;
+        this.Title = title;
         this.minMaxPlayers = { min: 1, max: 4 };
         this.age = 6;
         this.rating = [];
@@ -41,7 +41,7 @@ export class BaseGame {
     setMyRating(ratingValue) {
         if (ratingValue >= 1 && ratingValue <= 10) {
             this.rating.push(ratingValue);
-            console.log(`⭐ Rating ${ratingValue} added to "${this.title}"`);
+            console.log(`Rating ${ratingValue} added to "${this.title}"`);
             return true;
         } else {
             console.log("⚠️ Rating must be between 1 and 10");
@@ -49,17 +49,17 @@ export class BaseGame {
         }
     }
 
-    fillData(minPlayers, maxPlayers, age, ...genres) {
+    fillDate(minPlayers, maxPlayers, age, ...genres) {
         this.minMaxPlayers = { min: minPlayers, max: maxPlayers };
         this.age = age;
         this.genre = genres;
-        console.log(`📝 Game data updated for "${this.title}"`);
+        return this;
     }
 
     addGenre(genre) {
         if (!this.genre.includes(genre)) {
             this.genre.push(genre);
-            console.log(`🏷️ Genre "${genre}" added to "${this.title}"`);
+            console.log(`Genre "${genre}" added to "${this.title}"`);
         }
     }
 
@@ -99,7 +99,7 @@ export class BaseGame {
 
     setDifficulty(level) {
         this.difficulty = level;
-        console.log(`🎯 Difficulty set to: ${level}`);
+        console.log(`Difficulty set to: ${level}`);
     }
 
     shuffleCards() {
@@ -166,7 +166,7 @@ export class BaseGame {
     card.flip();
     this.flippedCards.push(card);
 
-    console.log(`🔄 Flipped card ${cardId}: ${card.value}`);
+    console.log(`Flipped card ${cardId}: ${card.value}`);
 
     if (this.flippedCards.length === 2) {
       this.isChecking = true;
@@ -188,7 +188,7 @@ export class BaseGame {
     if (card1.value === card2.value) {
       card1.match();
       card2.match();
-      console.log("🎉 Pair found!", card1.value);
+      console.log("Pair found!", card1.value);
 
       if (this.checkWin()) {
         return; 
@@ -201,14 +201,14 @@ export class BaseGame {
 
     this.flippedCards = [];
     this.moves++;
-    console.log(`📊 Moves: ${this.moves}`);
+    console.log(`Moves: ${this.moves}`);
   }
 
     checkWin() {
     const allMatched = this.cards.every((card) => card.isMatched);
 
     if (allMatched) {
-      console.log("🎉🎉🎉 YOU WIN! 🎉🎉🎉");
+      console.log("🎉 YOU WIN! 🎉");
       console.log(
         `Game completed in ${this.moves} moves and ${this.time} seconds`,
       );
@@ -279,7 +279,7 @@ export class BaseGame {
     if (this.time > maxTime[this.difficulty]) rating--;
     if (this.time > maxTime[this.difficulty] * 1.5) rating--;
 
-    return `${rating}/5 ⭐ (${this.difficulty})`;
+    return `${rating}/5 (${this.difficulty})`;
   }
 
 

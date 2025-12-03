@@ -7,16 +7,13 @@ class App {
     constructor() {
         this.gameCollection = new Collection("Memory Games Collection");
         this.baseGame = new BaseGame("Memory Game");
-        this.baseGame.fillData(1, 4, 6, "Card", "Educational", "Family");
-        // Добавляем начальные оценки (опционально)
-        this.baseGame.setMyRating(8);
-        this.baseGame.setMyRating(9);
+        this.baseGame.fillDate(1, 4, 6, "Card", "Educational", "Family");
         this.gameCollection.addItem(this.baseGame);
         this.renderer = new Renderer(this.baseGame);
         this.baseGame.setRenderer(this.renderer);
         
         console.log("✅ App initialized");
-        console.log("📊 Collection info:", this.gameCollection.getCollectionInfo());
+        console.log("Collection info:", this.gameCollection.getCollectionInfo());
         
         this.initializeStartScreenListeners();
     }
@@ -28,7 +25,7 @@ class App {
         difficultyButtons.forEach(btn => {
             btn.addEventListener('click', (e) => {
                 const difficulty = e.currentTarget.dataset.level;
-                console.log(`🎯 CLICK: Difficulty selected: ${difficulty}`);
+                console.log(`CLICK: Difficulty selected: ${difficulty}`);
                 this.startGame(difficulty);
             });
         });
@@ -46,7 +43,7 @@ class App {
         const difficultySelect = document.getElementById('difficulty');
         if (difficultySelect) {
             difficultySelect.addEventListener('change', (e) => {
-                console.log(`📊 Difficulty changed to: ${e.target.value}`);
+                console.log(`Difficulty changed to: ${e.target.value}`);
                 this.baseGame.setDifficulty(e.target.value);
                 this.restartGame();
             });
@@ -75,33 +72,28 @@ class App {
             });
         }
 
-        const rateGameBtn = document.getElementById('rateGame');
-        if (!rateGameBtn) {
-            this.createRatingButton();
-        }
-
         console.log("✅ Game handlers installed");
     }
 
     startGame(difficulty) {
-        console.log(`🚀 Starting the game with difficulty: ${difficulty}`);
+        console.log(`Starting the game with difficulty: ${difficulty}`);
         
         const startScreen = document.getElementById('startScreen');
         if (startScreen) {
             startScreen.style.display = 'none';
-            console.log("🎭 Start screen hidden");
+            console.log("Start screen hidden");
         }
         
         const gameScreen = document.getElementById('gameScreen');
         if (gameScreen) {
             gameScreen.style.display = 'block';
-            console.log("🎮 Game screen displayed");
+            console.log("Game screen displayed");
         }
         
         this.baseGame.setDifficulty(difficulty);
-        console.log("🃏 Initializing cards...");
+        console.log("Initializing cards...");
         this.baseGame.initializeGame();
-        console.log("🎨 Rendering field...");
+        console.log("Rendering field...");
         this.renderer.renderBoard(this.baseGame.cards);
         
         const difficultySelect = document.getElementById('difficulty');
@@ -148,7 +140,7 @@ class App {
             "Memory Game"
         );
         
-        advancedExpansion.fillData(2, 6, 8, "Card", "Expansion", "Hard");
+        advancedExpansion.fillDate(2, 6, 8, "Card", "Expansion", "Hard");
         advancedExpansion.setContent("Additional difficulty levels and new symbols");
         advancedExpansion.setMyRating(9);
         
@@ -160,16 +152,16 @@ class App {
     }
 }
 
-console.log("📝 DOMContentLoaded - start");
+console.log("DOMContentLoaded - start");
 document.addEventListener('DOMContentLoaded', () => {
-    console.log("🎮 Application initialization...");
+    console.log("Application initialization...");
     try {
-        const app = new App();
+        window.app = new App();
         
         // For testing purposes, you can uncomment:
         // app.demonstrateExpansions();
         
-        console.log("✨ Application started successfully!");
+        console.log("Application started successfully!");
     } catch (error) {
         console.error("❌ Error starting application:", error);
         alert("Error starting the game. Check console.");

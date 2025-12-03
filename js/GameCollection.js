@@ -8,7 +8,7 @@ export class Expansion extends BaseGame {
     }
 
     getBaseGameName() {
-        return this.baseGameTitle;
+        return this.baseGameName;
     }
 
     getFullInfo() {
@@ -34,7 +34,7 @@ export class Collection {
 
     addItem(game) {
         this.gameList.push(game);
-        console.log(`🎮 Game "${game.title}" added to collection "${this.collectionName}"`);
+        console.log(`Game "${game.title}" added to collection "${this.collectionName}"`);
     }
 
     isInCollection(gameTitle) {
@@ -71,16 +71,16 @@ export function demonstrateGameCollection() {
     const myCollection = new Collection("My Board Games");
     
     const memoryGame = new BaseGame("Memory Game");
-    memoryGame.fillData(2, 4, 6, "Card", "Educational", "Family");
+    memoryGame.fillDate(2, 4, 6, "Card", "Educational", "Family");
     memoryGame.setMyRating(8);
     memoryGame.setMyRating(9);
     
     const chess = new BaseGame("Chess");
-    chess.fillData(2, 2, 8, "Strategy", "Classic");
+    chess.fillDate(2, 2, 8, "Strategy", "Classic");
     chess.setMyRating(10);
     
     const memoryExpansion = new Expansion("Memory Game: Advanced", "Memory Game");
-    memoryExpansion.fillData(2, 6, 8, "Card", "Expansion");
+    memoryExpansion.fillDate(2, 6, 8, "Card", "Expansion");
     memoryExpansion.setContent("Additional cards with new symbols");
     memoryExpansion.setMyRating(7);
     

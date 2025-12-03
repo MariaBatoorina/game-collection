@@ -59,7 +59,7 @@ export class Renderer {
       }
 
       cardElement.addEventListener("click", () => {
-        console.log(`🃏 Клик по карте ${index}`);
+        console.log(`Click on card ${index}`);
         const success = this.game.flipCard(index);
         if (success) {
           this.renderBoard(this.game.cards);
@@ -104,7 +104,7 @@ export class Renderer {
     const contents = document.querySelectorAll(".stats-tab-content");
 
     console.log(
-    `🔍 Found ${tabs.length} tabs, ${contents.length} contents`,
+    `Found ${tabs.length} tabs, ${contents.length} contents`,
 );
 
     tabs.forEach((tab) => {
@@ -120,7 +120,7 @@ export class Renderer {
 
         if (contentElement) {
           contentElement.classList.add("active");
-          console.log(`📊 Switched to tab: ${tabId}`);
+          console.log(`Switched to tab: ${tabId}`);
 
           if (tabId === "overall" || tabId === "records") {
             this.loadAndRenderStats();
@@ -182,12 +182,12 @@ export class Renderer {
 
   updateGameStats(isWin) {
    console.log(
-    `📊 Updating game statistics: ${isWin ? "victory" : "defeat"}`,
+    `Updating game statistics: ${isWin ? "victory" : "defeat"}`,
 );
     this.updateCurrentStats();
   }
 
   updateGameRecords() {
-    console.log("🏆 Updating records");
+    console.log("Updating records");
   }
 }

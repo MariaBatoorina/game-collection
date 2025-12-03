@@ -7,7 +7,7 @@ class StorageManager {
   saveStatistics(stats) {
     try {
       localStorage.setItem(this.statsKey, JSON.stringify(stats));
-      console.log("📊 Statistics saved");
+      console.log("Statistics saved");
       return true;
     } catch (error) {
       console.error("Error saving statistics:", error);
@@ -42,10 +42,10 @@ class StorageManager {
   saveRecords(records) {
     try {
       localStorage.setItem(this.recordsKey, JSON.stringify(records));
-      console.log("🏆 Records saved");
+      console.log("Records saved");
       return true;
     } catch (error) {
-      console.error("Error saving records:", error);
+      console.error("❌ Error saving records:", error);
       return false;
     }
   }
