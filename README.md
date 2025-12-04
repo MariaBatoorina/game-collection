@@ -1,7 +1,21 @@
 # game-collection
 # 🎮 Memory Game - Card Matching Game
+Educational game project for completing the JS/TS Fundamentals module (SoftServe). An interactive memory card matching game with statistics system and records. Educational project on object-oriented programming in JavaScript.
 
-An interactive memory card matching game with statistics system and records. Educational project on object-oriented programming in JavaScript.
+## Project Structure
+memory-game/
+├── index.html          
+├── styles.css          
+├── background-pic.jpg  
+├── sounds/            
+├── js/                
+│   ├── main.js
+│   ├── BaseGame.js
+│   ├── Card.js
+│   ├── Renderer.js
+│   ├── Storage.js
+│   └── GameCollection.js
+└── README.md     
 
 ## Features
 
@@ -41,5 +55,5 @@ An interactive memory card matching game with statistics system and records. Edu
 - ✅ `countBaseGames()` method - count base games
 - ✅ `countExpansions()` method - count expansions
 
-## Project Structure
-Educational game project for completing the JS/TS Fundamentals module (SoftServe)
+
+

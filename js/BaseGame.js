@@ -70,7 +70,6 @@ export class BaseGame {
 
   createCards() {
     this.cards = [];
-
     const difficultySettings = {
       easy: { pairs: 4, symbols: ["🍎", "🍌", "🍒", "🍕"] },
       medium: { pairs: 6, symbols: ["🍎", "🍌", "🍒", "🍕", "⚽", "🎮"] },
@@ -82,7 +81,6 @@ export class BaseGame {
 
     const settings = difficultySettings[this.difficulty];
     let cardId = 0;
-
     settings.symbols.slice(0, settings.pairs).forEach((symbol) => {
       this.cards.push(new Card(symbol, cardId));
       cardId++;
@@ -137,7 +135,6 @@ startTimer() {
     if (this.moves === 0 && this.flippedCards.length === 0) {
         this.startTimer();
     }
-
     const card = this.cards[cardId];
     const canFlip = !card.isFlipped && 
                    !card.isMatched && 
@@ -146,14 +143,11 @@ startTimer() {
                    this.isPlaying;
     
     if (!canFlip) return false;
-
     card.flip();
     this.flippedCards.push(card);
-
     if (this.audioManager) {
         this.audioManager.playFlip();
     }
-
     if (this.flippedCards.length === 2) {
         this.isChecking = true;
         setTimeout(() => {
@@ -170,26 +164,22 @@ startTimer() {
 
   checkMatch() {
     const [card1, card2] = this.flippedCards;
+    const isMatch = card1.value === card2.value;
 
-    if (card1.value === card2.value) {
-      card1.match();
-      card2.match();
-
-      if (this.audioManager) {
-        this.audioManager.playMatch();
-      }
-
-      if (this.checkWin()) {
-        return;
-      }
+    if (isMatch) {
+        card1.match();
+        card2.match();
+        this.audioManager?.playMatch();
+        if (this.checkWin()) {
+            return; 
+        }
     } else {
-      card1.flip();
-      card2.flip();
+        card1.flip();
+        card2.flip();
     }
-
     this.flippedCards = [];
     this.moves++;
-  }
+}
 
   checkWin() {
     const allMatched = this.cards.every((card) => card.isMatched);
