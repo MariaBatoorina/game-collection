@@ -45,7 +45,7 @@ class StorageManager {
       console.log("Records saved");
       return true;
     } catch (error) {
-      console.error("❌ Error saving records:", error);
+      console.error("Error saving records:", error);
       return false;
     }
   }

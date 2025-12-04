@@ -1,76 +1,75 @@
 import { Card } from "./Card.js";
 
 export class BaseGame {
-    constructor(title) {
-        this.Title = title;
-        this.minMaxPlayers = { min: 1, max: 4 };
-        this.age = 6;
-        this.rating = [];
-        this.genre = [];
-        
-        this.cards = [];
-        this.flippedCards = [];
-        this.moves = 0;
-        this.time = 0;
-        this.timer = null;
-        this.isPlaying = true;
-        this.isChecking = false;
-        this.difficulty = "medium";
+  constructor(title) {
+    this.Title = title;
+    this.minMaxPlayers = { min: 1, max: 4 };
+    this.age = 6;
+    this.rating = [];
+    this.genre = [];
+    this.cards = [];
+    this.flippedCards = [];
+    this.moves = 0;
+    this.time = 0;
+    this.timer = null;
+    this.isPlaying = true;
+    this.isChecking = false;
+    this.difficulty = "medium";
+    this.audioManager = null;
 
-        console.log("✅ BaseGame initialized:", this.title);
+    this.showWinMessage = this.showWinMessage.bind(this);
+  }
 
-        this.createConfetti = this.createConfetti.bind(this);
-        this.showWinMessage = this.showWinMessage.bind(this);
+  getFullInfo() {
+    return {
+      title: this.Title,
+      players: this.minMaxPlayers,
+      age: this.age,
+      averageRating: this.countUserRating(),
+      genres: this.genre,
+      totalRatings: this.rating.length,
+      difficulty: this.difficulty,
+      currentMoves: this.moves,
+      currentTime: this.time,
+    };
+  }
+
+  setAudioManager(audioManager) {
+    this.audioManager = audioManager;
+  }
+
+  setMyRating(ratingValue) {
+    if (ratingValue >= 1 && ratingValue <= 10) {
+      this.rating.push(ratingValue);
+      console.log(`Rating ${ratingValue} added to "${this.Title}"`);
+      return true;
+    } else {
+      console.log("Rating must be between 1 and 10");
+      return false;
     }
+  }
 
-    getFullInfo() {
-        return {
-            title: this.title,
-            players: this.minMaxPlayers,
-            age: this.age,
-            averageRating: this.countRating(),
-            genres: this.genre,
-            totalRatings: this.rating.length,
-            // Additional game information
-            difficulty: this.difficulty,
-            currentMoves: this.moves,
-            currentTime: this.time
-        };
+  fillDate(minPlayers, maxPlayers, age, ...genres) {
+    this.minMaxPlayers = { min: minPlayers, max: maxPlayers };
+    this.age = age;
+    this.genre = genres;
+    return this;
+  }
+
+  addGenre(genre) {
+    if (!this.genre.includes(genre)) {
+      this.genre.push(genre);
     }
+  }
 
-    setMyRating(ratingValue) {
-        if (ratingValue >= 1 && ratingValue <= 10) {
-            this.rating.push(ratingValue);
-            console.log(`Rating ${ratingValue} added to "${this.title}"`);
-            return true;
-        } else {
-            console.log("⚠️ Rating must be between 1 and 10");
-            return false;
-        }
-    }
+  countUserRating() {
+    if (this.rating.length === 0) return 0;
+    const sum = this.rating.reduce((acc, curr) => acc + curr, 0);
+    return (sum / this.rating.length).toFixed(1);
+  }
 
-    fillDate(minPlayers, maxPlayers, age, ...genres) {
-        this.minMaxPlayers = { min: minPlayers, max: maxPlayers };
-        this.age = age;
-        this.genre = genres;
-        return this;
-    }
-
-    addGenre(genre) {
-        if (!this.genre.includes(genre)) {
-            this.genre.push(genre);
-            console.log(`Genre "${genre}" added to "${this.title}"`);
-        }
-    }
-
-    countRating() {
-        if (this.rating.length === 0) return 0;
-        const sum = this.rating.reduce((acc, curr) => acc + curr, 0);
-        return (sum / this.rating.length).toFixed(1);
-    }
-
-      createCards() {
-    this.cards = []; 
+  createCards() {
+    this.cards = [];
 
     const difficultySettings = {
       easy: { pairs: 4, symbols: ["🍎", "🍌", "🍒", "🍕"] },
@@ -91,18 +90,14 @@ export class BaseGame {
       cardId++;
     });
 
-    console.log(
-      `✅ Created ${this.cards.length} cards (${this.difficulty} level)`,
-    );
     return this.cards;
   }
 
-    setDifficulty(level) {
-        this.difficulty = level;
-        console.log(`Difficulty set to: ${level}`);
-    }
+  setDifficulty(level) {
+    this.difficulty = level;
+  }
 
-    shuffleCards() {
+  shuffleCards() {
     // Fisher-Yates algorithm
     for (let i = this.cards.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -110,7 +105,7 @@ export class BaseGame {
     }
   }
 
-    initializeGame() {
+  initializeGame() {
     this.createCards();
     this.shuffleCards();
     this.moves = 0;
@@ -127,91 +122,79 @@ export class BaseGame {
     return this.cards;
   }
 
-    setRenderer(renderer) {
-        this.renderer = renderer;
-    }
-
-      startTimer() {
-    this.timer = setInterval(() => {
-      this.time++;
-      if (
-        this.renderer &&
-        typeof this.renderer.updateCurrentStats === "function"
-      ) {
-        this.renderer.updateCurrentStats();
-      } else {
-        console.warn("⚠️ Renderer or updateCurrentStats are not available");
-      }
-    }, 1000);
+  setRenderer(renderer) {
+    this.renderer = renderer;
   }
 
-      flipCard(cardId) {
+startTimer() {
+    this.timer = setInterval(() => {
+        this.time++;
+        this.renderer?.updateCurrentStats?.(); 
+    }, 1000);
+}
+
+  flipCard(cardId) {
     if (this.moves === 0 && this.flippedCards.length === 0) {
-      this.startTimer();
+        this.startTimer();
     }
 
     const card = this.cards[cardId];
-
-    if (
-      card.isFlipped ||
-      card.isMatched ||
-      this.flippedCards.length >= 2 ||
-      this.isChecking ||
-      !this.isPlaying
-    ) {
-      console.log("❌ Can't flip now");
-      return false;
-    }
+    const canFlip = !card.isFlipped && 
+                   !card.isMatched && 
+                   this.flippedCards.length < 2 && 
+                   !this.isChecking && 
+                   this.isPlaying;
+    
+    if (!canFlip) return false;
 
     card.flip();
     this.flippedCards.push(card);
 
-    console.log(`Flipped card ${cardId}: ${card.value}`);
+    if (this.audioManager) {
+        this.audioManager.playFlip();
+    }
 
     if (this.flippedCards.length === 2) {
-      this.isChecking = true;
-      setTimeout(() => {
-        this.checkMatch();
-        if (this.renderer) {
-          this.renderer.renderBoard(this.cards);
-        }
-        this.isChecking = false;
-      }, 1000);
+        this.isChecking = true;
+        setTimeout(() => {
+            this.checkMatch();
+            if (this.renderer) {
+                this.renderer.renderBoard(this.cards);
+            }
+            this.isChecking = false;
+        }, 1000);
     }
 
     return true;
-  }
+}
 
-    checkMatch() {
+  checkMatch() {
     const [card1, card2] = this.flippedCards;
 
     if (card1.value === card2.value) {
       card1.match();
       card2.match();
-      console.log("Pair found!", card1.value);
+
+      if (this.audioManager) {
+        this.audioManager.playMatch();
+      }
 
       if (this.checkWin()) {
-        return; 
+        return;
       }
     } else {
-      console.log("❌ Not a match:", card1.value, card2.value);
       card1.flip();
       card2.flip();
     }
 
     this.flippedCards = [];
     this.moves++;
-    console.log(`Moves: ${this.moves}`);
   }
 
-    checkWin() {
+  checkWin() {
     const allMatched = this.cards.every((card) => card.isMatched);
 
     if (allMatched) {
-      console.log("🎉 YOU WIN! 🎉");
-      console.log(
-        `Game completed in ${this.moves} moves and ${this.time} seconds`,
-      );
 
       if (this.renderer) {
         this.renderer.updateGameStats(true);
@@ -224,7 +207,7 @@ export class BaseGame {
     return false;
   }
 
-    showWinMessage() {
+  showWinMessage() {
     const modal = document.getElementById("winModal");
     const winMoves = document.getElementById("winMoves");
     const winTime = document.getElementById("winTime");
@@ -233,81 +216,45 @@ export class BaseGame {
 
     winMoves.textContent = this.moves;
     winTime.textContent = `${this.time}s`;
-    winRating.textContent = this.calculateRating();
+    winRating.textContent = this.calculateGameScore();
     winDifficulty.textContent =
       this.difficulty.charAt(0).toUpperCase() + this.difficulty.slice(1);
 
     modal.style.display = "block";
-
-    this.createConfetti();
   }
 
-  createConfetti() {
-    const colors = [
-      "#ff6b6b",
-      "#4ecdc4",
-      "#45b7d1",
-      "#96ceb4",
-      "#feca57",
-      "#ff9ff3",
-    ];
-
-    for (let i = 0; i < 50; i++) {
-      const confetti = document.createElement("div");
-      confetti.className = "confetti";
-      confetti.style.left = Math.random() * 100 + "vw";
-      confetti.style.top = "-10px";
-      confetti.style.background =
-        colors[Math.floor(Math.random() * colors.length)];
-      confetti.style.animationDelay = Math.random() * 2 + "s";
-      document.body.appendChild(confetti);
-
-      setTimeout(() => {
-        confetti.remove();
-      }, 3000);
-    }
-  }
-
-  calculateRating() {
-    let rating = 5;
-    const difficultyMultiplier = { easy: 1, medium: 1.2, hard: 1.5 };
+  calculateGameScore() {
+    let stars = 5;
     const maxMoves = { easy: 20, medium: 30, hard: 40 };
     const maxTime = { easy: 60, medium: 90, hard: 120 };
 
-    if (this.moves > maxMoves[this.difficulty]) rating--;
-    if (this.moves > maxMoves[this.difficulty] * 1.5) rating--;
-    if (this.time > maxTime[this.difficulty]) rating--;
-    if (this.time > maxTime[this.difficulty] * 1.5) rating--;
+    if (this.moves > maxMoves[this.difficulty]) stars--;
+    if (this.moves > maxMoves[this.difficulty] * 1.5) stars--;
+    if (this.time > maxTime[this.difficulty]) stars--;
+    if (this.time > maxTime[this.difficulty] * 1.5) stars--;
 
-    return `${rating}/5 (${this.difficulty})`;
-  }
-
-
-    endGame() {
-  this.isPlaying = false;
-  if (this.timer) {
-    clearInterval(this.timer);
-  }
-
-  if (this.renderer && this.renderer.storageManager) {
-    const storage = this.renderer.storageManager;
-  
-    const stats = storage.updateStats(
-      this.difficulty,
-      true, 
-      this.time,
-      this.moves
-    );
+    stars = Math.max(1, stars);
     
-    const records = storage.updateRecord(
-      this.difficulty,
-      this.time,
-      this.moves
-    );
-    
-    this.renderer.loadAndRenderStats();
-  }
-
-  this.showWinMessage();
+    return `${stars}/5 ⭐`;
 }
+
+  endGame() {
+    this.isPlaying = false;
+    if (this.timer) {
+      clearInterval(this.timer);
+    }
+
+    if (this.renderer && this.renderer.storageManager) {
+      const storage = this.renderer.storageManager;
+      storage.updateStats(this.difficulty, true, this.time, this.moves);
+      storage.updateRecord(this.difficulty, this.time, this.moves);
+      this.renderer.loadAndRenderStats();
+    }
+
+    if (this.audioManager) {
+      this.audioManager.playWin();
+    }
+
+    this.showWinMessage();
+  }
 }
